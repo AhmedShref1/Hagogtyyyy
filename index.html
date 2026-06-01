@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجوجة فكي بقا 🥳</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@0.11.0/dist/js-confetti.browser.js"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 15px;
+            overflow: hidden;
+        }
+        .main-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 4px solid #fff;
+            border-radius: 30px;
+            padding: 2.5rem 1.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .huge-emoji {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+        .bounce {
+            animation: bounce 0.6s infinite alternate;
+        }
+        @keyframes bounce {
+            to { transform: translateY(-15px); }
+        }
+        /* ستايل السلايدر الملون */
+        .emoji-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 15px;
+            border-radius: 10px;
+            background: linear-gradient(to left, #ff4e50, #f9d423, #a8ff78);
+            outline: none;
+            margin: 25px 0;
+        }
+        .emoji-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #ff4e50;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .btn-action {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            font-weight: 900;
+            font-size: 1.3rem;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+            transition: 0.2s;
+        }
+        .btn-action:active {
+            transform: scale(0.95);
+        }
+        .hidden-box {
+            display: none;
+        }
+        .comic-gif {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* الحركات الجديدة لبادج "تم الصلح" عشان ينور ألوان مختلفة */
+        .disco-badge {
+            font-weight: 900;
+            font-size: 1.2rem !important;
+            padding: 12px !important;
+            border-radius: 15px;
+            color: white;
+            background: linear-gradient(45deg, #ff007f, #ffaa00, #00ff66, #00ffff, #7000ff, #ff007f);
+            background-size: 400% 400%;
+            animation: discoShift 3s linear infinite, pulseGlow 1.5s ease-in-out infinite alternate;
+            box-shadow: 0 5px 15px rgba(0,0, 0, 0.2);
+        }
+
+        /* أنيميشن يخلي الألوان تلف وتتغير بسلاسة */
+        @keyframes discoShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* أنيميشن يخلي البادج ينبض خفيف كأنه بينور ويطفي */
+        @keyframes pulseGlow {
+            0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 0, 127, 0.3); }
+            100% { transform: scale(1.03); box-shadow: 0 0 25px rgba(0, 255, 102, 0.6); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div id="screen1">
+            <div class="huge-emoji bounce" id="emojiFace">😤</div>
+            <h2 class="fw-bold text-dark mb-1">يا حاجة فاطمة! 🧕</h2>
+            <p class="text-secondary fw-bold" id="statusText">مؤشر القمص عندك عالي جداً حالياً!</p>
+            
+            <div class="p-3 bg-light rounded-4 my-3">
+                <span class="text-muted small d-block mb-1">اسحبي السلايدر دي علشان تقدري تدوسي 🧼</span>
+                <input type="range" min="1" max="3" value="1" class="emoji-slider" id="moodSlider" oninput="updateMood(this.value)">
+            </div>
+
+            <button class="btn btn-action" id="actionBtn" disabled onclick="celebrateFix()">مش هتقدري تدوسي 🔒</button>
+        </div>
+
+        <div id="screen2" class="hidden-box">
+            <img src="079f9cf5-dceb-401a-9881-66e4771164b3.jfif" class="comic-gif mb-3" alt="احمد شريف">
+            <h2 class="fw-bold text-success mb-2">أيوة كدة يا حجوجتي! 😂🎉</h2>
+            <p class="fs-6 text-dark fw-bold">
+                مينفعش اسيبك مدايقة لحد بكره ولا 1% حتي يحجوووووججتتيييي
+            </p>
+            <!-- تم تغيير الـ Classes هنا لـ disco-badge والخط بقى أبيض عشان الألوان تبان تحته -->
+            <div class="badge disco-badge text-white w-100 mb-2">
+                📢 تم الصلح رسمياً
+            </div>
+            <p class="small text-muted">البلاكونة والشاي بينادونااا 😋☕</p>
+        </div>
+    </div>
+
+    <script>
+        const jsConfetti = new JSConfetti();
+        const emojiFace = document.getElementById('emojiFace');
+        const statusText = document.getElementById('statusText');
+        const actionBtn = document.getElementById('actionBtn');
+        const slider = document.getElementById('moodSlider');
+
+        function updateMood(value) {
+            if (value == 1) {
+                emojiFace.innerText = "😤";
+                statusText.innerText = "مؤشر القمص عندك عالي جداً حالياً! 🔥";
+                actionBtn.disabled = true;
+                actionBtn.innerText = "مش هتقدري تدوسي 🔒";
+                slider.style.setProperty('--thumb-color', '#ff4e50');
+            } else if (value == 2) {
+                emojiFace.innerText = "🙄";
+                statusText.innerText = "يعني.. النص نص.. لسه  🤔";
+                actionBtn.disabled = true;
+                actionBtn.innerText = "هاتيها على الآخر يلا 🧐";
+            } else if (value == 3) {
+                emojiFace.innerText = "🥰";
+                statusText.innerText = "أيوة كدة! دوسي بقي";
+                actionBtn.disabled = false;
+                actionBtn.innerText = "دوووسسسيييييي 🚀🎉";
+                
+                // حركة بوب خفيفة للإيموشنات أول ما توصل للآخر
+                jsConfetti.addConfetti({
+                    emojis: ['✨', '💖', '🔥'],
+                    confettiNumber: 10,
+                });
+            }
+        }
+
+        function celebrateFix() {
+            // إخفاء وإظهار الشاشات
+            document.getElementById('screen1').classList.add('hidden-box');
+            document.getElementById('screen2').classList.remove('hidden-box');
+            
+            // ضرب إيموشنات كتير جداً تملى الشاشة موبايل تاتش
+            jsConfetti.addConfetti({
+                emojis: ['😂', '🥳', '🎉', '💃', '🧕', '✨'],
+                confettiNumber: 100,
+            });
+
+            // تكرار الحفلة بعد ثانية عشان تظبط
+            setTimeout(() => {
+                jsConfetti.addConfetti();
+            }, 800);
+        }
+    </script>
+</body>
+</html>
